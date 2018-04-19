@@ -1,4 +1,3 @@
-
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { UserInfo } from './user.model';
@@ -7,28 +6,40 @@ import { DataproviderService } from '../dataprovider.service';
 
 @Injectable()
 export class UserService {
-  public user: UserInfo;
+  public customer: CustomerDetails;
+  public testNumbers: TestNumber;
   constructor(private http: HttpClient, datastorage: DataproviderService) {
-    this.getUserDetails().subscribe((response: UserInfo) => {
-      this.user = response;
-      datastorage.appStore.set('userData', <UserInfo>this.user);
+    this.getCustomerDetails().subscribe((response: CustomerDetails) => {
+      this.customer = response;
+      datastorage.appStore.set('customerData', <CustomerDetails>this.customer);
+    });
+
+    this.getTestNumbers().subscribe((response: TestNumber) => {
+      this.testNumbers = response;
+      datastorage.appStore.set('testNumbers', <TestNumber>this.testNumbers);
     });
   }
 
-  getUserDetailsOld(): UserInfo {
-    let user = new UserInfo();
-    this.http.get<UserInfo>('http://localhost:3000/userInfo').subscribe((response: UserInfo) => {
-      console.log(response);
-      user = response;
-    });
-    return user;
-  }
-
-  getUserDetails(): Observable<UserInfo> {
-    if (this.user) {
-      return Observable.of(this.user);
+  getCustomerDetails(): Observable<CustomerDetails> {
+    if (this.customer) {
+      console.log('in user info cache.....');
+      return Observable.of(this.customer);
     } else {
-      return this.http.get<UserInfo>('http://localhost:3000/userInfo').map((response: UserInfo) => {
+      console.log('getting user data from database....');
+      return this.http.get<CustomerDetails>('http://localhost:3000/customer').map((response: CustomerDetails) => {
+        console.log(response);
+        return response;
+      });
+    }
+  }
+
+  getTestNumbers(): Observable<TestNumber> {
+    if (this.testNumbers) {
+      console.log('in testnumbers info cache.....');
+      return Observable.of(this.testNumbers);
+    } else {
+      console.log('getting Test No from database....');
+      return this.http.get<TestNumber>('http://localhost:3000/testNo').map((response: TestNumber) => {
         console.log(response);
         return response;
       });
@@ -36,48 +47,7 @@ export class UserService {
   }
 }
 
-export class UserInfo {
 
-    constructor() {}
-    private _firstName: string;
-    private _lastName: string;
-    public id: number;
-    private _role: string;
-    private _empType: string;
-
-    get firstName(): string {
-        return this._firstName;
-    }
-
-    set firstName(firstName: string) {
-        this._firstName = firstName;
-    }
-
-
-    get lastName(): string {
-        return this._firstName;
-    }
-
-    set lastName(lastName: string) {
-        this._lastName = lastName;
-    }
-
-
-    get role(): string {
-        return this._role;
-    }
-
-    set role(role: string) {
-        this._role = role;
-    }
-
-
-    get empType(): string {
-        return this._empType;
-    }
-
-    set empType(empType: string) {
-        this._empType = empType;
-    }
-
+export interface TestNumber {
+  testNumbers: string[];
 }
