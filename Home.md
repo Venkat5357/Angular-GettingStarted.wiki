@@ -4,6 +4,8 @@ https://github.com/angular/material2/issues/8494#issuecomment-359607760 - mat-ta
 
 https://embed.plnkr.co/EU3BBlViWpPf2NJW4PXx/ - table overview
 
+https://github.com/angular/material2/issues/7291 - table arrow issue
+
 
 .app-loading {
   .logo {
